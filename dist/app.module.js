@@ -12,6 +12,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.AppModule = void 0;
 const common_1 = require("@nestjs/common");
 const config_1 = require("@nestjs/config");
+const common_module_1 = require("./common/common.module");
 const database_config_1 = __importDefault(require("./config/database.config"));
 const redis_config_1 = __importDefault(require("./config/redis.config"));
 const database_module_1 = require("./database/database.module");
@@ -28,6 +29,7 @@ exports.AppModule = AppModule = __decorate([
                 load: [database_config_1.default, redis_config_1.default],
                 envFilePath: '.env',
             }),
+            common_module_1.CommonModule,
             database_module_1.DatabaseModule,
             redis_module_1.RedisModule,
             auth_module_1.AuthModule,

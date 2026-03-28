@@ -4,10 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="59a94823-4896-4be9-a1f8-770cc1e7db94" name="Changes" comment="chore: initialize NestJS project structure with authentication module and basic API setup">
-      <change beforePath="$PROJECT_DIR$/CHALLENGE_README.md" beforeDir="false" afterPath="$PROJECT_DIR$/CHALLENGE_README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pnpm-lock.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/pnpm-lock.yaml" afterDir="false" />
+    <list default="true" id="59a94823-4896-4be9-a1f8-770cc1e7db94" name="Changes" comment="chore: add Redis and PostgreSQL configuration with user entity and caching service">
+      <change beforePath="$PROJECT_DIR$/src/common/.gitkeep" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/constants/.gitkeep" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -74,7 +73,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1774711684605</updated>
-      <workItem from="1774711685803" duration="2830000" />
+      <workItem from="1774711685803" duration="3216000" />
     </task>
     <task id="LOCAL-00001" summary="chore: initialize NestJS project structure with authentication module and basic API setup">
       <option name="closed" value="true" />
@@ -84,7 +83,15 @@
       <option name="project" value="LOCAL" />
       <updated>1774713826492</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="chore: add Redis and PostgreSQL configuration with user entity and caching service">
+      <option name="closed" value="true" />
+      <created>1774714622321</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1774714622321</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -92,7 +99,8 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="chore: initialize NestJS project structure with authentication module and basic API setup" />
-    <option name="LAST_COMMIT_MESSAGE" value="chore: initialize NestJS project structure with authentication module and basic API setup" />
+    <MESSAGE value="chore: add Redis and PostgreSQL configuration with user entity and caching service" />
+    <option name="LAST_COMMIT_MESSAGE" value="chore: add Redis and PostgreSQL configuration with user entity and caching service" />
   </component>
   <component name="github-copilot-workspace">
     <instructionFileLocations>
