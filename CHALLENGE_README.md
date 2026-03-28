@@ -9,7 +9,6 @@ El objetivo de esta prueba es evaluar tus habilidades para construir una API rob
 * **ORM:** TypeORM (Uso de **Migraciones** obligatorio).
 * **Caché:** Redis.
 * **Documentación:** Swagger (`@nestjs/swagger`).
-* **Consumo de API:** Módulo `@nestjs/axios` o Axios.
 
 ---
 
