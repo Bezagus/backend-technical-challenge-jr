@@ -1,4 +1,6 @@
-# 🐧 Guía de Configuración: Entorno de Desarrollo Linux Pro
+> [Setup del Proyecto](README.md) | [Consigna del Challenge](CHALLENGE_README.md) | **[Recomendaciones](RECOMMENDATIONS.md)**
+
+# Guia de Configuracion: Entorno de Desarrollo Linux Pro
 
 Este documento contiene una serie de recomendaciones y herramientas esenciales para configurar un entorno de desarrollo eficiente, moderno y potenciado por Inteligencia Artificial.
 

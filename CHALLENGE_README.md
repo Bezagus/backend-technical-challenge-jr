@@ -1,3 +1,5 @@
+> [Setup del Proyecto](README.md) | **[Consigna del Challenge](CHALLENGE_README.md)** | [Recomendaciones](RECOMMENDATIONS.md)
+
 # Backend Technical Challenge - Junior Developer (NestJS + DDD)
 
 ## 🚀 Introducción
