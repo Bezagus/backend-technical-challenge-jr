@@ -8,7 +8,7 @@ export class RegisterUserDto {
 
   @ApiProperty({ example: 'password123' })
   @IsString()
-  @MinLength(8, { message: 'Password must be at least 8 characters long' })
+  @MinLength(8, { message: 'Al menos 8 caracteres en la contrasenia' })
   password: string;
 
   @ApiProperty({ example: 'John' })

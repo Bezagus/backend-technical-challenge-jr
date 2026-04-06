@@ -3,15 +3,17 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 
 import { ErrorService } from '../../../common/services/error.service';
+import {
+  ERROR_MESSAGES,
+  SUCCESS_MESSAGES,
+  APP_CONSTANTS,
+} from '../../../constants';
 import { Pokemon } from '../../../database/entities';
 import { RedisService } from '../../../modules/redis/redis.service';
 import { CreatePokemonDto } from '../dto/CreatePokemon.dto';
 
 @Injectable()
 export class PokemonService {
-  private readonly CACHE_KEY = 'pokemons_list';
-  private readonly CACHE_TTL = 5 * 60; // 5 minutes in seconds
-
   constructor(
     @InjectRepository(Pokemon)
     private readonly pokemonRepository: Repository<Pokemon>,
@@ -22,33 +24,29 @@ export class PokemonService {
   async getAllPokemons() {
     // Try to get from cache first
     const cachedPokemons = await this.redisService.get<Pokemon[]>(
-      this.CACHE_KEY,
+      APP_CONSTANTS.CACHE_KEYS.POKEMONS_LIST,
     );
     if (cachedPokemons) {
-      return {
-        data: cachedPokemons,
-        metadata: {
-          total: cachedPokemons.length,
-          source: 'cache',
-          timestamp: new Date().toISOString(),
-        },
-      };
+      return this.buildPokemonResponse(
+        cachedPokemons,
+        APP_CONSTANTS.CACHE_SOURCES.CACHE,
+      );
     }
 
     // If not in cache, get from database
     const pokemons = await this.pokemonRepository.find();
 
     // Cache the result
-    await this.redisService.set(this.CACHE_KEY, pokemons, this.CACHE_TTL);
+    await this.redisService.set(
+      APP_CONSTANTS.CACHE_KEYS.POKEMONS_LIST,
+      pokemons,
+      APP_CONSTANTS.CACHE_TTL.POKEMONS,
+    );
 
-    return {
-      data: pokemons,
-      metadata: {
-        total: pokemons.length,
-        source: 'database',
-        timestamp: new Date().toISOString(),
-      },
-    };
+    return this.buildPokemonResponse(
+      pokemons,
+      APP_CONSTANTS.CACHE_SOURCES.DATABASE,
+    );
   }
 
   async createPokemon(createPokemonDto: CreatePokemonDto) {
@@ -58,7 +56,7 @@ export class PokemonService {
     });
 
     if (existingPokemon) {
-      this.errorService.conflict('Pokemon already exists');
+      this.errorService.conflict(ERROR_MESSAGES.POKEMON_ALREADY_EXISTS);
     }
 
     // Create new pokemon
@@ -66,10 +64,10 @@ export class PokemonService {
     const savedPokemon = await this.pokemonRepository.save(pokemon);
 
     // Invalidate cache
-    await this.redisService.del(this.CACHE_KEY);
+    await this.invalidateCache();
 
     return {
-      message: 'Pokemon created successfully',
+      message: SUCCESS_MESSAGES.POKEMON_CREATED,
       data: savedPokemon,
     };
   }
@@ -78,7 +76,7 @@ export class PokemonService {
     const pokemon = await this.pokemonRepository.findOne({ where: { id } });
 
     if (!pokemon) {
-      this.errorService.notFound('Pokemon not found');
+      this.errorService.notFound(ERROR_MESSAGES.POKEMON_NOT_FOUND);
     }
 
     return pokemon;
@@ -87,18 +85,14 @@ export class PokemonService {
   async updatePokemon(id: string, updatePokemonDto: Partial<CreatePokemonDto>) {
     const pokemon = await this.getPokemonById(id);
 
-    if (!pokemon) {
-      this.errorService.notFound('Pokemon not found');
-    }
-
     Object.assign(pokemon, updatePokemonDto);
     const updatedPokemon = await this.pokemonRepository.save(pokemon);
 
     // Invalidate cache
-    await this.redisService.del(this.CACHE_KEY);
+    await this.invalidateCache();
 
     return {
-      message: 'Pokemon updated successfully',
+      message: SUCCESS_MESSAGES.POKEMON_UPDATED,
       data: updatedPokemon,
     };
   }
@@ -106,17 +100,28 @@ export class PokemonService {
   async deletePokemon(id: string) {
     const pokemon = await this.getPokemonById(id);
 
-    if (!pokemon) {
-      this.errorService.notFound('Pokemon not found');
-    }
-
     await this.pokemonRepository.remove(pokemon);
 
     // Invalidate cache
-    await this.redisService.del(this.CACHE_KEY);
+    await this.invalidateCache();
 
     return {
-      message: 'Pokemon deleted successfully',
+      message: SUCCESS_MESSAGES.POKEMON_DELETED,
     };
+  }
+
+  private buildPokemonResponse(data: Pokemon[], source: 'cache' | 'database') {
+    return {
+      data,
+      metadata: {
+        total: data.length,
+        source,
+        timestamp: new Date().toISOString(),
+      },
+    };
+  }
+
+  private async invalidateCache(): Promise<void> {
+    await this.redisService.del(APP_CONSTANTS.CACHE_KEYS.POKEMONS_LIST);
   }
 }

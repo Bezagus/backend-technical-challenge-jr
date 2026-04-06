@@ -5,7 +5,7 @@ import { Repository } from 'typeorm';
 
 import { PasswordService } from './password.service';
 import { ErrorService } from '../../../common/services/error.service';
-import { ERROR_MESSAGES } from '../../../constants';
+import { ERROR_MESSAGES, SUCCESS_MESSAGES } from '../../../constants';
 import { User } from '../../../database/entities';
 import { LoginUserDto } from '../dto/LoginUser.dto';
 import { RegisterUserDto } from '../dto/RegisterUser.dto';
@@ -45,7 +45,7 @@ export class AuthService {
     await this.userRepository.save(user);
 
     return {
-      message: 'User registered successfully',
+      message: SUCCESS_MESSAGES.USER_REGISTERED,
       user: {
         id: user.id,
         email: user.email,
@@ -80,7 +80,7 @@ export class AuthService {
     );
 
     return {
-      message: 'Login successful',
+      message: SUCCESS_MESSAGES.LOGIN_SUCCESSFUL,
       token,
       user: {
         id: user.id,
@@ -118,7 +118,7 @@ export class AuthService {
     await this.userRepository.save(user);
 
     return {
-      message: 'Password reset successfully',
+      message: SUCCESS_MESSAGES.PASSWORD_RESET,
       user: {
         id: user.id,
         email: user.email,
