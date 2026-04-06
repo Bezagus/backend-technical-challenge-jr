@@ -2,6 +2,8 @@ import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 
+import { User, Pokemon } from './entities';
+
 @Module({
   imports: [
     TypeOrmModule.forRootAsync({
@@ -19,6 +21,8 @@ import { TypeOrmModule } from '@nestjs/typeorm';
         synchronize: false,
       }),
     }),
+    TypeOrmModule.forFeature([User, Pokemon]),
   ],
+  exports: [TypeOrmModule],
 })
 export class DatabaseModule {}
