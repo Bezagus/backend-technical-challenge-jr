@@ -1,7 +1,8 @@
 import { Module } from '@nestjs/common';
-import { ConfigService, ConfigModule } from '@nestjs/config';
+import { ConfigModule, ConfigService } from '@nestjs/config';
 import { JwtModule, type JwtModuleOptions } from '@nestjs/jwt';
 import { PassportModule } from '@nestjs/passport';
+import type { SignOptions } from 'jsonwebtoken';
 
 import { AuthController } from './controllers/auth.controller';
 import { JwtAuthGuard } from './guards/jwt-auth.guard';
@@ -24,13 +25,11 @@ import { DatabaseModule } from '../../database/database.module';
         const jwtSecret = configService.getOrThrow<string>('JWT_SECRET');
         const jwtExpiresIn = configService.getOrThrow<string>('JWT_EXPIRES_IN');
 
-        const signOptions = { expiresIn: jwtExpiresIn } as Parameters<
-          typeof JwtModule.register
-        >[0]['signOptions'];
-
         return {
           secret: jwtSecret,
-          signOptions,
+          signOptions: {
+            expiresIn: jwtExpiresIn as SignOptions['expiresIn'],
+          },
         };
       },
     }),

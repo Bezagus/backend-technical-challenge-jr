@@ -13,11 +13,12 @@ import {
   ApiResponse,
   ApiTags,
   ApiBearerAuth,
+  ApiBody,
+  ApiParam,
 } from '@nestjs/swagger';
 
 import { JwtAuthGuard } from '../../auth/guards/jwt-auth.guard';
 import { CreatePokemonDto } from '../dto/CreatePokemon.dto';
-import { PokemonResponseDto } from '../dto/PokemonResponse.dto';
 import { PokemonService } from '../services/pokemon.service';
 
 @ApiTags('Pokemon')
@@ -84,21 +85,38 @@ export class PokemonController {
     return this.pokemonService.createPokemon(createPokemonDto);
   }
 
-  @Get(':id')
-  @ApiOperation({ summary: 'Get pokemon by ID' })
-  @ApiResponse({
-    status: 200,
-    description: 'Pokemon found',
-    type: PokemonResponseDto,
+  @Put(':identifier')
+  @ApiOperation({ summary: 'Update a pokemon by pokeapiId or name' })
+  @ApiParam({
+    name: 'identifier',
+    description: 'Pokemon pokeapiId (number) or name (string)',
+    example: '25',
   })
-  @ApiResponse({ status: 401, description: 'Unauthorized' })
-  @ApiResponse({ status: 404, description: 'Pokemon not found' })
-  getPokemonById(@Param('id') id: string) {
-    return this.pokemonService.getPokemonById(id);
-  }
-
-  @Put(':id')
-  @ApiOperation({ summary: 'Update a pokemon' })
+  @ApiBody({
+    type: CreatePokemonDto,
+    description: 'Fields to update (all optional)',
+    examples: {
+      updateName: {
+        value: { name: 'pikachu-updated' },
+        description: 'Update only the name',
+      },
+      updateType: {
+        value: { type: 'electric' },
+        description: 'Update only the type',
+      },
+      updateAll: {
+        value: {
+          name: 'pikachu',
+          type: 'electric',
+          height: 0.4,
+          weight: 6.0,
+          imageUrl: 'https://...',
+          pokeapiId: 25,
+        },
+        description: 'Update all fields',
+      },
+    },
+  })
   @ApiResponse({
     status: 200,
     description: 'Pokemon updated successfully',
@@ -106,18 +124,23 @@ export class PokemonController {
   @ApiResponse({ status: 401, description: 'Unauthorized' })
   @ApiResponse({ status: 404, description: 'Pokemon not found' })
   updatePokemon(
-    @Param('id') id: string,
+    @Param('identifier') identifier: string,
     @Body() updatePokemonDto: Partial<CreatePokemonDto>,
   ) {
-    return this.pokemonService.updatePokemon(id, updatePokemonDto);
+    return this.pokemonService.updatePokemon(identifier, updatePokemonDto);
   }
 
-  @Delete(':id')
-  @ApiOperation({ summary: 'Delete a pokemon' })
+  @Delete(':identifier')
+  @ApiOperation({ summary: 'Delete a pokemon by pokeapiId or name' })
+  @ApiParam({
+    name: 'identifier',
+    description: 'Pokemon pokeapiId (number) or name (string)',
+    example: '25',
+  })
   @ApiResponse({ status: 200, description: 'Pokemon deleted successfully' })
   @ApiResponse({ status: 401, description: 'Unauthorized' })
   @ApiResponse({ status: 404, description: 'Pokemon not found' })
-  deletePokemon(@Param('id') id: string) {
-    return this.pokemonService.deletePokemon(id);
+  deletePokemon(@Param('identifier') identifier: string) {
+    return this.pokemonService.deletePokemon(identifier);
   }
 }
