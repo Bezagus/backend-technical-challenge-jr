@@ -8,6 +8,10 @@ export const ERROR_MESSAGES = {
   TOKEN_EXPIRED: 'El token ha expirado',
   INVALID_TOKEN: 'Token inválido',
 
+  // Pokémon
+  POKEMON_NOT_FOUND: 'Pokémon no encontrado',
+  POKEMON_ALREADY_EXISTS: 'Pokémon ya existe',
+
   // General
   INTERNAL_SERVER_ERROR: 'Error interno del servidor',
   BAD_REQUEST: 'Solicitud inválida',
