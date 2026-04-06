@@ -20,13 +20,19 @@ import { DatabaseModule } from '../../database/database.module';
     JwtModule.registerAsync({
       imports: [ConfigModule],
       inject: [ConfigService],
-      useFactory: (configService: ConfigService): JwtModuleOptions => ({
-        secret: configService.getOrThrow<string>('JWT_SECRET'),
-        signOptions: {
-          // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
-          expiresIn: configService.getOrThrow<string>('JWT_EXPIRES_IN') as any,
-        },
-      }),
+      useFactory: (configService: ConfigService): JwtModuleOptions => {
+        const jwtSecret = configService.getOrThrow<string>('JWT_SECRET');
+        const jwtExpiresIn = configService.getOrThrow<string>('JWT_EXPIRES_IN');
+
+        const signOptions = { expiresIn: jwtExpiresIn } as Parameters<
+          typeof JwtModule.register
+        >[0]['signOptions'];
+
+        return {
+          secret: jwtSecret,
+          signOptions,
+        };
+      },
     }),
   ],
   controllers: [AuthController],
